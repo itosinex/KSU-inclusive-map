@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b52">
+<title>みんなの上賀茂おさんぽMAP | 京都産業大学周辺</title>
+<style>
+:root {
+  --green: #176b52;
+  --green-dark: #104b3b;
+  --green-light: #e5f4ec;
+  --cream: #fffaf0;
+  --surface: #ffffff;
+  --text: #202c28;
+  --muted: #52635c;
+  --border: #c7d5cd;
+  --accent: #a54b15;
+  --focus: #a536d2;
+  --shadow: 0 4px 18px rgba(20, 60, 40, .09);
+  --base-size: 16px;
+}
+* { box-sizing: border-box; }
+html { font-size: var(--base-size); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN",
+    "Yu Gothic", Meiryo, sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.7;
+}
+body.contrast {
+  --green: #003b2a;
+  --green-dark: #00291d;
+  --green-light: #fff2a6;
+  --cream: #ffffff;
+  --surface: #ffffff;
+  --text: #000000;
+  --muted: #222222;
+  --border: #333333;
+  --accent: #753000;
+  --focus: #8a00b8;
+}
+body.reduce-motion *, body.reduce-motion *::before,
+body.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible,
+a:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+a { color: var(--green-dark); text-underline-offset: 3px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 10px;
+  background: white;
+  color: black;
+  padding: 12px;
+  z-index: 100;
+}
+.skip:focus { top: 10px; }
+.container { max-width: 1160px; margin: auto; padding: 0 18px; }
+header {
+  background: var(--green);
+  color: white;
+  padding: 18px 0;
+}
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.logo { font-size: 1.3rem; font-weight: 800; }
+header nav { display: flex; gap: 16px; flex-wrap: wrap; }
+header a { color: white; font-weight: 700; }
+.hero {
+  background: linear-gradient(135deg, #e5f4ec, #fff3d6);
+  padding: 48px 0;
+}
+body.contrast .hero { background: #fff2a6; }
+.hero h1 {
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.35;
+  margin: 0 0 14px;
+  color: #104b3b;
+}
+.hero p { max-width: 760px; font-size: 1.08rem; }
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #104b3b;
+  font-weight: bold;
+  border: 1px solid #a9c6b7;
+}
+section { padding: 34px 0; }
+h2 { font-size: 1.55rem; margin: 0 0 12px; }
+h3 { font-size: 1.18rem; margin: 0 0 10px; }
+.panel, .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.notice {
+  background: #fff2d9;
+  border-left: 5px solid #9a5200;
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+body.contrast .notice { background: #fff2a6; }
+.settings, .filters, .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.setting-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.btn {
+  border: 2px solid var(--green);
+  color: var(--green);
+  background: white;
+  padding: 9px 15px;
+  border-radius: 10px;
+  font-weight: 700;
+  min-height: 44px;
+}
+.btn:hover { background: var(--green-light); }
+.btn.primary, .btn[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+.btn.primary:hover { background: var(--green-dark); }
+input[type="search"], select {
+  border: 2px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px;
+  min-height: 44px;
+  max-width: 100%;
+}
+input[type="search"] { width: min(100%, 320px); }
+label { font-weight: 650; }
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+}
+.toolbar { margin: 20px 0; justify-content: space-between; }
+.map-area {
+  position: relative;
+  min-height: 410px;
+  background: #e7f2e8;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 18px;
+}
+body.contrast .map-area { background: #fff2a6; }
+.map-label {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  background: white;
+  color: #183a2b;
+  padding: 8px 12px;
+  border: 1px solid #597b69;
+  border-radius: 8px;
+  font-weight: bold;
+}
+.map-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .45;
+  background:
+    linear-gradient(30deg, transparent 44%, #b9d2bf 45%,
+      #b9d2bf 48%, transparent 49%),
+    linear-gradient(120deg, transparent 55%, #b9d2bf 56%,
+      #b9d2bf 59%, transparent 60%);
+}
+.map-points { position: relative; min-height: 335px; }
+.map-point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 118px;
+  max-width: 30%;
+  min-height: 56px;
+  padding: 7px;
+  border: 2px solid #124b38;
+  border-radius: 12px;
+  background: white;
+  color: #123d2d;
+  font-size: .85rem;
+  font-weight: 800;
+  line-height: 1.35;
+  box-shadow: 0 3px 9px #0002;
+}
+.map-point:hover, .map-point:focus-visible {
+  background: #fff2b8;
+  z-index: 3;
+}
+.map-point.campus {
+  background: #124b38;
+  color: white;
+}
+.map-caption { font-size: .9rem; margin: 12px 0 0; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.card { display: flex; flex-direction: column; gap: 10px; }
+.card h3, .card p { margin: 0; }
+.category {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--green-light);
+  color: var(--green-dark);
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: .85rem;
+  font-weight: 800;
+}
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.muted { color: var(--muted); }
+.status { font-size: .9rem; font-weight: 700; color: var(--accent); }
+.detail {
+  margin-top: 22px;
+  border: 2px solid var(--green);
+  scroll-margin-top: 18px;
+}
+.detail dl {
+  display: grid;
+  grid-template-columns: minmax(100px, 180px) 1fr;
+  gap: 8px 16px;
+}
+.detail dt { font-weight: 800; }
+.detail dd { margin: 0; overflow-wrap: anywhere; }
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.course-grid .card { justify-content: space-between; }
+footer {
+  background: var(--green-dark);
+  color: white;
+  padding: 28px 0;
+  margin-top: 30px;
+}
+footer a { color: white; }
+.hidden, [hidden] { display: none !important; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+ul { padding-left: 1.5em; }
+@media (max-width: 600px) {
+  .hero { padding: 30px 0; }
+  .map-area { min-height: 470px; }
+  .map-points { min-height: 390px; }
+  .map-point { width: 104px; font-size: .76rem; }
+  .detail dl { grid-template-columns: 1fr; gap: 2px; }
+  .detail dd { margin-bottom: 12px; }
+  .toolbar { align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip">本文へスキップ</a>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">🌿 みんなの上賀茂おさんぽMAP</div>
+    <nav aria-label="メインナビゲーション">
+      <a href="#spots">スポット</a>
+      <a href="#courses">散策コース</a>
+      <a href="#accessibility">表示設定</a>
+      <a href="#about">利用案内</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <span class="badge">京都産業大学 オープンキャンパス向け試作品</span>
+    <h1 id="hero-title">行きたい！を、<br>自分らしく見つけよう。</h1>
+    <p>
+      京都産業大学の周辺には、自然や歴史、食べ物など、
+      いろいろな発見があります。
+      自分に合った方法で情報を探して、
+      気になるスポットを見つけてみませんか？
+    </p>
+    <a href="#spots" class="btn primary" style="display:inline-block;text-decoration:none">
+      スポットを探す
+    </a>
+  </div>
+</section>
+
+<div class="container">
+  <div class="notice" role="note">
+    <strong>ご利用前にご確認ください</strong><br>
+    このページは試作品です。掲載スポットは紹介候補であり、
+    営業状況、設備、段差、移動経路などは現地確認していません。
+    地図は実際の位置・距離・方角を表していません。
+    訪問前に公式情報などで確認してください。
+  </div>
+</div>
+
+<section id="accessibility" aria-labelledby="settings-title">
+  <div class="container">
+    <div class="panel">
+      <h2 id="settings-title">⚙️ 自分に合った表示にしよう</h2>
+      <p>必要な設定を自由に組み合わせられます。</p>
+
+      <div class="settings">
+        <div class="setting-group" role="group" aria-label="文字サイズ">
+          <span>文字サイズ：</span>
+          <button type="button" class="btn" id="fontDown"
+            aria-label="文字を小さくする">A−</button>
+          <button type="button" class="btn" id="fontReset">
+            標準
+          </button>
+          <button type="button" class="btn" id="fontUp"
+            aria-label="文字を大きくする">A＋</button>
+        </div>
+
+        <button type="button" class="btn" id="contrastBtn"
+          aria-pressed="false">
+          高コントラスト：オフ
+        </button>
+
+        <button type="button" class="btn" id="motionBtn"
+          aria-pressed="false">
+          動きを減らす：オフ
+        </button>
+      </div>
+      <p class="muted">
+        スクリーンリーダーやキーボードでも利用できるように設計しています。
+        音声だけで伝える情報はありません。
+      </p>
+      <p id="settingStatus" class="sr-only" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section id="spots" aria-labelledby="spots-title">
+  <div class="container">
+    <h2 id="spots-title">📍 気になるスポットを探そう</h2>
+    <p>まずは好きなテーマから探してみましょう。</p>
+
+    <div class="panel">
+      <div class="filters">
+        <div>
+          <label for="searchInput">キーワード検索</label><br>
+          <input id="searchInput" type="search"
+            placeholder="例：自然、神社、お菓子">
+        </div>
+
+        <div>
+          <label for="categoryFilter">カテゴリー</label><br>
+          <select id="categoryFilter">
+            <option value="all">すべて</option>
+            <option value="nature">自然</option>
+            <option value="culture">歴史・文化</option>
+            <option value="food">グルメ</option>
+            <option value="rest">休憩</option>
+          </select>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="favoriteOnly">
+          お気に入りのみ
+        </label>
+      </div>
+
+      <div class="toolbar">
+        <div role="group" aria-label="表示方法">
+          <button type="button" class="btn primary"
+            id="mapBtn" aria-pressed="true">
+            模式図
+          </button>
+          <button type="button" class="btn"
+            id="listBtn" aria-pressed="false">
+            一覧
+          </button>
+        </div>
+        <span id="resultCount" role="status" aria-live="polite"></span>
+      </div>
+
+      <div id="mapView">
+        <div class="map-area" aria-label="スポット選択用の模式図">
+          <div class="map-decoration" aria-hidden="true"></div>
+          <span class="map-label">スポット模式図（実際の地図ではありません）</span>
+          <div class="map-points" id="mapPoints"></div>
+        </div>
+        <p class="map-caption">
+          ※ ボタンの配置は見やすさのための仮配置です。
+          実際の位置関係、距離、方角、通行可能性を示しません。
+          一覧表示でも同じスポット情報を確認できます。
+        </p>
+      </div>
+
+      <div id="listView" hidden>
+        <div class="cards" id="spotCards"></div>
+      </div>
+
+      <p id="emptyMessage" hidden>
+        条件に合うスポットがありません。
+        検索条件を変更してください。
+      </p>
+    </div>
+
+    <section id="detailSection" class="panel detail" hidden
+      aria-labelledby="detailTitle" tabindex="-1">
+      <h2 id="detailTitle">スポット詳細</h2>
+      <div id="detailContent"></div>
+      <button type="button" class="btn" id="closeDetail">
+        詳細を閉じる
+      </button>
+    </section>
+  </div>
+</section>
+
+<section id="courses" aria-labelledby="courses-title">
+  <div class="container">
+    <h2 id="courses-title">🚶 テーマから見つける散策アイデア</h2>
+    <p>
+      気になるテーマを選ぶと、関連するスポットを探せます。
+      実際の移動順序や所要時間を示すコースではありません。
+    </p>
+    <div class="course-grid" id="courseCards"></div>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="panel">
+      <h2 id="about-title">ℹ️ このMAPの使い方</h2>
+      <ol>
+        <li>気になるカテゴリーやキーワードでスポットを探します。</li>
+        <li>模式図または一覧からスポットを選びます。</li>
+        <li>詳細画面で魅力やアクセシビリティ情報を確認します。</li>
+        <li>気になるスポットはお気に入りに登録できます。</li>
+        <li>実際に訪問する前に、公式情報や現地の状況を確認します。</li>
+      </ol>
+
+      <h3>アクセシビリティについて</h3>
+      <ul>
+        <li>地図が使いにくい場合は一覧表示を利用できます。</li>
+        <li>文字サイズやコントラストを変更できます。</li>
+        <li>キーボードのTabキーでボタンや入力欄を移動できます。</li>
+        <li>EnterキーまたはSpaceキーでボタンを操作できます。</li>
+        <li>スポット詳細は文字情報で確認できます。</li>
+      </ul>
+
+      <h3>情報の信頼性について</h3>
+      <p>
+        この試作品では、車椅子での利用、段差、坂道、
+        トイレ、視覚・聴覚に関する設備情報は未確認です。
+        「未確認」は「利用できない」という意味ではありません。
+      </p>
+      <p>
+        実際の公開に向けては、現地調査、施設への確認、
+        障害当事者による操作テストが必要です。
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>🌿 みんなの上賀茂おさんぽMAP</strong>
+    <p>
+      京都産業大学周辺の魅力を、誰もが自分らしく発見するための試作品。
+    </p>
+    <p>
+      ※ 京都産業大学の公式サイトではありません。
+      掲載情報は大学・各施設による確認を受けたものではありません。
+    </p>
+    <a href="#main">ページの先頭へ戻る</a>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/*
+ * みんなの上賀茂おさんぽMAP
+ * 単一HTMLファイルで動作する試作品
+ *
+ * 注意：
+ * ・スポット情報は紹介候補としてのサンプルです。
+ * ・模式図の座標は地理的な位置を表しません。
+ * ・設備や経路の情報は未確認です。
+ * ・外部通信、位置情報取得、外部ライブラリは使用しません。
+ */
+
+const spots = [
+  {
+    id: "campus",
+    name: "京都産業大学",
+    category: "culture",
+    categoryName: "大学",
+    icon: "🏫",
+    description:
+      "今日のスタート地点。オープンキャンパスで大学の雰囲気を体験しよう。",
+    highlights: "キャンパスの雰囲気、学びの体験",
+    keywords: "大学 キャンパス オープンキャンパス",
+    x: 49,
+    y: 49
+  },
+  {
+    id: "kamigamo",
+    name: "上賀茂神社",
+    category: "culture",
+    categoryName: "歴史・文化",
+    icon: "⛩️",
+    description:
+      "京都の歴史や文化に触れられるスポット候補。建物や境内の雰囲気に注目してみよう。",
+    highlights: "歴史、神社、京都らしい風景",
+    keywords: "神社 歴史 世界遺産 京都",
+    x: 19,
+    y: 23
+  },
+  {
+    id: "kamogawa",
+    name: "賀茂川周辺",
+    category: "nature",
+    categoryName: "自然",
+    icon: "🌿",
+    description:
+      "川や自然の風景を楽しむスポット候補。季節によって変わる景色を探してみよう。",
+    highlights: "川、自然、季節の風景",
+    keywords: "自然 川 景色 散歩",
+    x: 77,
+    y: 23
+  },
+  {
+    id: "shake",
+    name: "上賀茂の社家町周辺",
+    category: "culture",
+    categoryName: "歴史・文化",
+    icon: "🏘️",
+    description:
+      "京都らしい街並みや地域の歴史に目を向けるスポット候補。",
+    highlights: "街並み、歴史、地域文化",
+    keywords: "社家町 街並み 歴史 文化",
+    x: 21,
+    y: 76
+  },
+  {
+    id: "sweets",
+    name: "上賀茂周辺の和菓子店を探す",
+    category: "food",
+    categoryName: "グルメ",
+    icon: "🍡",
+    description:
+      "京都ならではのお菓子を探してみよう。具体的な店舗は今後の調査で追加予定。",
+    highlights: "和菓子、京都の食文化",
+    keywords: "和菓子 お菓子 グルメ 食べ物",
+    x: 78,
+    y: 76
+  },
+  {
+    id: "cafe",
+    name: "大学周辺のカフェを探す",
+    category: "rest",
+    categoryName: "休憩",
+    icon: "☕",
+    description:
+      "オープンキャンパスの前後に休憩できる場所を探そう。具体的な店舗は調査中。",
+    highlights: "休憩、飲み物、カフェ",
+    keywords: "カフェ 休憩 飲み物 グルメ",
+    x: 49,
+    y: 88
+  }
+];
+
+const courses = [
+  {
+    name: "⛩️ 京都らしさ発見",
+    description: "神社や街並みから京都の歴史を感じよう。",
+    ids: ["kamigamo", "shake"]
+  },
+  {
+    name: "🌿 自然を楽しむ",
+    description: "川や自然の景色を楽しむスポットを探そう。",
+    ids: ["kamogawa"]
+  },
+  {
+    name: "🍡 おいしい寄り道",
+    description: "和菓子やカフェの候補をチェックしよう。",
+    ids: ["sweets", "cafe"]
+  },
+  {
+    name: "⏱️ 短時間の立ち寄り候補",
+    description:
+      "時間が限られているときの候補探しに。所要時間と移動経路は未確認です。",
+    ids: ["cafe", "campus"]
+  }
+];
+
+const $ = id => document.getElementById(id);
+
+const state = {
+  view: "map",
+  category: "all",
+  query: "",
+  favoriteOnly: false,
+  favorites: new Set(),
+  fontSize: 16,
+  contrast: false,
+  reduceMotion: false,
+  selectedId: null
+};
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function filteredSpots() {
+  return spots.filter(spot => {
+    const categoryMatch =
+      state.category === "all" ||
+      spot.category === state.category;
+
+    const searchText = [
+      spot.name,
+      spot.categoryName,
+      spot.description,
+      spot.highlights,
+      spot.keywords
+    ].join(" ").toLocaleLowerCase("ja");
+
+    const queryMatch =
+      searchText.includes(state.query.toLocaleLowerCase("ja"));
+
+    const favoriteMatch =
+      !state.favoriteOnly || state.favorites.has(spot.id);
+
+    return categoryMatch && queryMatch && favoriteMatch;
+  });
+}
+
+function favoriteLabel(spot) {
+  return state.favorites.has(spot.id)
+    ? "★ お気に入り解除"
+    : "☆ お気に入り登録";
+}
+
+function renderMap(items) {
+  const container = $("mapPoints");
+  container.replaceChildren();
+
+  items.forEach(spot => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className =
+      "map-point" + (spot.id === "campus" ? " campus" : "");
+    button.style.left = spot.x + "%";
+    button.style.top = spot.y + "%";
+    button.textContent = spot.icon + " " + spot.name;
+    button.setAttribute(
+      "aria-label", spot.name + "の詳細を見る"
+    );
+    button.addEventListener("click", () => showDetail(spot.id));
+    container.appendChild(button);
+  });
+}
+
+function renderCards(items) {
+  const container = $("spotCards");
+  container.replaceChildren();
+
+  items.forEach(spot => {
+    const article = document.createElement("article");
+    article.className = "card";
+
+    article.innerHTML = `
+      <span class="category">${escapeHTML(spot.categoryName)}</span>
+      <h3>${escapeHTML(spot.icon)} ${escapeHTML(spot.name)}</h3>
+      <p>${escapeHTML(spot.description)}</p>
+      <p class="status">設備・経路情報：未確認</p>
+      <div class="card-actions">
+        <button type="button" class="btn primary detail-btn">
+          詳細を見る
+        </button>
+        <button type="button" class="btn favorite-btn"
+          aria-pressed="${state.favorites.has(spot.id)}">
+          ${favoriteLabel(spot)}
+        </button>
+      </div>
+    `;
+
+    article.querySelector(".detail-btn")
+      .addEventListener("click", () => showDetail(spot.id));
+
+    article.querySelector(".favorite-btn")
+      .addEventListener("click", event => {
+        toggleFavorite(spot.id);
+        const activeButton = event.currentTarget;
+        activeButton.textContent = favoriteLabel(spot);
+        activeButton.setAttribute(
+          "aria-pressed", state.favorites.has(spot.id)
+        );
+        if (state.favoriteOnly) {
+          render();
+        }
+      });
+
+    container.appendChild(article);
+  });
+}
+
+function render() {
+  const items = filteredSpots();
+
+  $("resultCount").textContent =
+    items.length + "件のスポット候補";
+
+  $("emptyMessage").hidden = items.length !== 0;
+
+  $("mapView").hidden = state.view !== "map";
+  $("listView").hidden = state.view !== "list";
+
+  $("mapBtn").setAttribute(
+    "aria-pressed", state.view === "map"
+  );
+  $("listBtn").setAttribute(
+    "aria-pressed", state.view === "list"
+  );
+
+  $("mapBtn").classList.toggle(
+    "primary", state.view === "map"
+  );
+  $("listBtn").classList.toggle(
+    "primary", state.view === "list"
+  );
+
+  if (state.view === "map") {
+    renderMap(items);
+  } else {
+    renderCards(items);
+  }
+
+  if (state.selectedId &&
+      !items.some(spot => spot.id === state.selectedId)) {
+    closeDetail(false);
+  }
+}
+
+function showDetail(id) {
+  const spot = spots.find(item => item.id === id);
+  if (!spot) return;
+
+  state.selectedId = id;
+
+  $("detailTitle").textContent =
+    spot.icon + " " + spot.name;
+
+  $("detailContent").innerHTML = `
+    <p class="category">${escapeHTML(spot.categoryName)}</p>
+    <p>${escapeHTML(spot.description)}</p>
+    <dl>
+      <dt>楽しみ方</dt>
+      <dd>${escapeHTML(spot.highlights)}</dd>
+
+      <dt>大学からの距離</dt>
+      <dd>未確認</dd>
+
+      <dt>交通アクセス</dt>
+      <dd>未確認</dd>
+
+      <dt>車椅子での利用</dt>
+      <dd>未確認</dd>
+
+      <dt>段差・坂道</dt>
+      <dd>未確認</dd>
+
+      <dt>バリアフリートイレ</dt>
+      <dd>未確認</dd>
+
+      <dt>視覚障害に関する設備・案内</dt>
+      <dd>未確認</dd>
+
+      <dt>聴覚障害に関する設備・案内</dt>
+      <dd>未確認</dd>
+
+      <dt>現地情報の確認日</dt>
+      <dd>未確認</dd>
+
+      <dt>確認状況</dt>
+      <dd>現地調査前の紹介候補</dd>
+    </dl>
+    <p class="notice">
+      「未確認」は利用できないことを意味しません。
+      訪問前に施設の公式情報などで確認してください。
+    </p>
+    <button type="button" class="btn" id="detailFavorite"
+      aria-pressed="${state.favorites.has(spot.id)}">
+      ${favoriteLabel(spot)}
+    </button>
+  `;
+
+  $("detailFavorite").addEventListener("click", event => {
+    toggleFavorite(spot.id);
+    event.currentTarget.textContent = favoriteLabel(spot);
+    event.currentTarget.setAttribute(
+      "aria-pressed", state.favorites.has(spot.id)
+    );
+    if (state.favoriteOnly) render();
+  });
+
+  $("detailSection").hidden = false;
+  $("detailSection").focus();
+}
+
+function closeDetail(returnFocus = true) {
+  state.selectedId = null;
+  $("detailSection").hidden = true;
+
+  if (returnFocus) {
+    const target =
+      document.activeElement === $("closeDetail")
+        ? $("listBtn")
+        : $("mapBtn");
+    target.focus();
+  }
+}
+
+function toggleFavorite(id) {
+  if (state.favorites.has(id)) {
+    state.favorites.delete(id);
+  } else {
+    state.favorites.add(id);
+  }
+  // お気に入りはページを閉じるとリセットされます。
+}
+
+function renderCourses() {
+  const container = $("courseCards");
+
+  courses.forEach(course => {
+    const article = document.createElement("article");
+    article.className = "card";
+
+    const names = course.ids.map(id => {
+      const spot = spots.find(item => item.id === id);
+      return spot ? spot.name : "";
+    }).filter(Boolean);
+
+    article.innerHTML = `
+      <h3>${escapeHTML(course.name)}</h3>
+      <p>${escapeHTML(course.description)}</p>
+      <p><strong>スポット候補：</strong>
+        ${escapeHTML(names.join("、"))}
+      </p>
+      <button type="button" class="btn primary">
+        このテーマで探す
+      </button>
+    `;
+
+    article.querySelector("button")
+      .addEventListener("click", () => {
+        state.category = "all";
+        state.query = "";
+        state.favoriteOnly = false;
+        state.view = "list";
+
+        $("categoryFilter").value = "all";
+        $("searchInput").value = "";
+        $("favoriteOnly").checked = false;
+
+        // 選択したテーマのスポットを一覧に表示
+        const selected = spots.filter(
+          spot => course.ids.includes(spot.id)
+        );
+
+        closeDetail(false);
+        render();
+
+        renderCards(selected);
+        $("resultCount").textContent =
+          course.name + "：" + selected.length + "件";
+
+        $("spots").scrollIntoView({
+          behavior: state.reduceMotion ? "auto" : "smooth"
+        });
+        $("listBtn").focus({ preventScroll: true });
+      });
+
+    container.appendChild(article);
+  });
+}
+
+function announceSettings(message) {
+  $("settingStatus").textContent = message;
+}
+
+$("searchInput").addEventListener("input", event => {
+  state.query = event.target.value.trim();
+  render();
+});
+
+$("categoryFilter").addEventListener("change", event => {
+  state.category = event.target.value;
+  render();
+});
+
+$("favoriteOnly").addEventListener("change", event => {
+  state.favoriteOnly = event.target.checked;
+  render();
+});
+
+$("mapBtn").addEventListener("click", () => {
+  state.view = "map";
+  closeDetail(false);
+  render();
+});
+
+$("listBtn").addEventListener("click", () => {
+  state.view = "list";
+  closeDetail(false);
+  render();
+});
+
+$("closeDetail").addEventListener("click", () => {
+  closeDetail();
+});
+
+function setFontSize(size) {
+  state.fontSize = Math.max(14, Math.min(24, size));
+  document.documentElement.style.setProperty(
+    "--base-size", state.fontSize + "px"
+  );
+  announceSettings(
+    "文字サイズを" + state.fontSize + "ピクセルに変更しました"
+  );
+}
+
+$("fontDown").addEventListener("click", () => {
+  setFontSize(state.fontSize - 2);
+});
+
+$("fontUp").addEventListener("click", () => {
+  setFontSize(state.fontSize + 2);
+});
+
+$("fontReset").addEventListener("click", () => {
+  setFontSize(16);
+});
+
+$("contrastBtn").addEventListener("click", () => {
+  state.contrast = !state.contrast;
+  document.body.classList.toggle("contrast", state.contrast);
+
+  $("contrastBtn").setAttribute(
+    "aria-pressed", state.contrast
+  );
+  $("contrastBtn").textContent =
+    "高コントラスト：" + (state.contrast ? "オン" : "オフ");
+
+  announceSettings(
+    "高コントラスト表示を" +
+    (state.contrast ? "オン" : "オフ") + "にしました"
+  );
+});
+
+$("motionBtn").addEventListener("click", () => {
+  state.reduceMotion = !state.reduceMotion;
+  document.body.classList.toggle(
+    "reduce-motion", state.reduceMotion
+  );
+
+  $("motionBtn").setAttribute(
+    "aria-pressed", state.reduceMotion
+  );
+  $("motionBtn").textContent =
+    "動きを減らす：" + (state.reduceMotion ? "オン" : "オフ");
+
+  announceSettings(
+    "動きを減らす設定を" +
+    (state.reduceMotion ? "オン" : "オフ") + "にしました"
+  );
+});
+
+// 初期表示
+renderCourses();
+render();
+
+</script>
+</body>
+</html>
